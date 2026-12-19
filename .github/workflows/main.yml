@@ -1,4 +1,5 @@
 
+
 name: AlishaD AI Android Build
 
 on:
@@ -7,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,6 +18,9 @@ jobs:
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -23,10 +30,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build Android APK
         run: gradle assembleDebug
 
       - name: Upload APK
@@ -34,3 +39,4 @@ jobs:
         with:
           name: AlishaD-AI-APK
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
