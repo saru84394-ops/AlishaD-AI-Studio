@@ -1,5 +1,4 @@
 
-
 name: AlishaD AI Android Build
 
 on:
@@ -16,11 +15,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout project
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
+      - name: Download project
+        run: |
+          curl -fL https://github.com/saru84394-ops/AlishaD-AI-Studio/archive/refs/heads/main.tar.gz -o source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -30,6 +28,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build Android APK
         run: gradle assembleDebug
