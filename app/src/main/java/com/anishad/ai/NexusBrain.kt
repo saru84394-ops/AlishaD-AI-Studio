@@ -13,33 +13,42 @@ object NexusBrain {
         val input = command.lowercase().trim()
 
         return when {
-            input.contains("weather") ||
-            input.contains("mausam") -> BrainResponse(
+            listOf(
+                "weather", "mausam", "मौसम",
+                "pani parcha", "jhari", "बर्षा",
+                "वर्षा", "तापक्रम", "temperature"
+            ).any { input.contains(it) } -> BrainResponse(
                 "Weather Intelligence",
                 command,
-                "Check weather information from a trusted source.",
+                "Get weather information from a trusted weather source.",
                 false
             )
 
-            input.contains("study") ||
-            input.contains("homework") ||
-            input.contains("math") -> BrainResponse(
+            listOf(
+                "study", "homework", "math",
+                "sikau", "padhai", "गणित",
+                "पढाइ", "गृहकार्य", "शिक्षा"
+            ).any { input.contains(it) } -> BrainResponse(
                 "Education Intelligence",
                 command,
-                "Understand the question and prepare an explanation.",
+                "Understand the question and prepare a learning explanation.",
                 false
             )
 
-            input.contains("security") ||
-            input.contains("virus") -> BrainResponse(
+            listOf(
+                "security", "virus", "suraksha",
+                "सुरक्षा", "भाइरस", "फोन जाँच"
+            ).any { input.contains(it) } -> BrainResponse(
                 "Cyber Security",
                 command,
                 "Review safe device-security guidance.",
                 false
             )
 
-            input.contains("camera") ||
-            input.contains("photo") -> BrainResponse(
+            listOf(
+                "camera", "photo", "tasbir",
+                "फोटो", "तस्बिर", "क्यामेरा"
+            ).any { input.contains(it) } -> BrainResponse(
                 "Creative Intelligence",
                 command,
                 "Prepare a camera or photo task. Ask permission before accessing media.",
