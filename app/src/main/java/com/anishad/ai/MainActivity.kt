@@ -1,6 +1,3 @@
-
-
-
 package com.anishad.ai
 
 import android.os.Bundle
@@ -13,7 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -37,6 +34,9 @@ fun NexusScreen() {
     val background = Brush.verticalGradient(
         listOf(Color(0xFF17112E), Color(0xFF090914))
     )
+
+    var command by remember { mutableStateOf("") }
+    var response by remember { mutableStateOf<BrainResponse?>(null) }
 
     MaterialTheme(
         colorScheme = darkColorScheme(
@@ -65,8 +65,6 @@ fun NexusScreen() {
                 color = violet,
                 fontSize = 11.sp
             )
-
-            Spacer(Modifier.height(8.dp))
 
             Box(
                 modifier = Modifier
@@ -115,24 +113,82 @@ fun NexusScreen() {
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        "Interface ready",
+                        "NEXUS Brain v1 Connected",
                         color = Color.White,
                         fontSize = 18.sp
                     )
                     Text(
-                        "AI engine connection is the next development step.",
+                        "Local command routing is active.",
                         color = Color(0xFFBDB7D8),
                         fontSize = 12.sp
                     )
                 }
             }
 
+            OutlinedTextField(
+                value = command,
+                onValueChange = { command = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Give ALISHA a command") },
+                placeholder = { Text("Example: Check weather") },
+                minLines = 2,
+                shape = RoundedCornerShape(14.dp)
+            )
+
             Button(
-                onClick = { },
+                onClick = {
+                    if (command.isNotBlank()) {
+                        response = NexusBrain.process(command)
+                    }
+                },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp)
             ) {
-                Text("VOICE ASSISTANT")
+                Text("SEND COMMAND TO NEXUS")
+            }
+
+            response?.let { result ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF302448)
+                    ),
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Column(
+                        Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            "BRAIN RESPONSE",
+                            color = violet,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "Department: ${result.department}",
+                            color = Color.White
+                        )
+                        Text(
+                            "Command: ${result.understoodCommand}",
+                            color = Color.White
+                        )
+                        Text(
+                            "Plan: ${result.actionPlan}",
+                            color = Color(0xFFDDD5F0)
+                        )
+                        Text(
+                            if (result.requiresPermission)
+                                "Permission required before accessing device features."
+                            else
+                                "No device permission required for this plan.",
+                            color = if (result.requiresPermission)
+                                Color(0xFFFFD180)
+                            else
+                                Color(0xFF9FE3B0),
+                            fontSize = 12.sp
+                        )
+                    }
+                }
             }
 
             Text(
@@ -176,7 +232,7 @@ fun NexusScreen() {
             )
 
             Text(
-                "Prototype UI • Development in progress",
+                "Prototype • Central Brain v1",
                 color = Color.Gray,
                 fontSize = 10.sp
             )
