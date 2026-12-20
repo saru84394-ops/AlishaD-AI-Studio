@@ -9,7 +9,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.anishad.ai"
+        applicationId = "com.anishad.nexus"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
