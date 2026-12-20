@@ -169,6 +169,15 @@ fun NexusScreen() {
                             color = Color.White
                         )
                         Text(
+                            "Capability ID: ${result.capabilityId ?: "N/A"}",
+                            color = Color(0xFF80DEEA)
+                        )
+                        Text(
+                            "Capability: ${result.capabilityName ?: "Universal fallback"}",
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
                             "Command: ${result.understoodCommand}",
                             color = Color.White
                         )
