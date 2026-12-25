@@ -1,0 +1,14 @@
+.gradle/
+build/
+**/build/
+.cg/
+.idea/
+*.apk
+*.aab
+*.bak
+*.pre-*.bak
+nexus-*.jar
+local.properties
+.DS_Store
+
+project-backups/

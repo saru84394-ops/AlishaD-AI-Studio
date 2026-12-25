@@ -1,5 +1,4 @@
-
-name: AlishaD AI Android Build
+name: ALISHA NEXUS Android Build
 
 on:
   workflow_dispatch:
@@ -15,10 +14,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
-        run: |
-          curl -fL https://github.com/saru84394-ops/AlishaD-AI-Studio/archive/refs/heads/main.tar.gz -o source.tar.gz
-          tar -xzf source.tar.gz --strip-components=1
+      - name: Checkout ALISHA source
+        uses: actions/checkout@v4
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -26,17 +23,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;36.0.0'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '9.1.0'
 
-      - name: Build Android APK
-        run: gradle assembleDebug
+      - name: Build ALISHA APK
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AlishaD-AI-APK
+          name: ALISHA-NEXUS-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

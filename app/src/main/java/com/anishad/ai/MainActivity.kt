@@ -125,6 +125,8 @@ fun NexusScreen() {
                 }
             }
 
+            CameraEyes()
+
             OutlinedTextField(
                 value = command,
                 onValueChange = { command = it },
